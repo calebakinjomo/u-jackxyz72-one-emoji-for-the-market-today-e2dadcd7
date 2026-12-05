@@ -166,7 +166,13 @@ function main(): void {
   }
 
   const ranked = CANDIDATES.map((c) => ({ candidate: c, score: score(c, SIGNALS) })).sort(
-    (a, b) => b.score - a.score || a.candidate.emoji.localeCompare(b.candidate.emoji),
+    (a, b) =>
+      b.score - a.score ||
+      b.candidate.funny - a.candidate.funny ||
+      b.candidate.sharp - a.candidate.sharp ||
+      b.candidate.specific - a.candidate.specific ||
+      b.candidate.legible - a.candidate.legible ||
+      a.candidate.name.localeCompare(b.candidate.name),
   );
 
   for (const { candidate, score: s } of ranked) {
